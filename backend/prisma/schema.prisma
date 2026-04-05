@@ -1,0 +1,120 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String?  @unique
+  phone     String?  @unique
+  role      String   @default("USER") // USER, MASTER_ADMIN, BRANCH_MANAGER
+  branch    Branch?  @relation(fields: [branchId], references: [id])
+  branchId  String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String    @unique
+  products  Product[]
+}
+
+model Product {
+  id            String            @id @default(uuid())
+  name          String
+  description   String
+  basePrice     Float             @default(0)
+  image         String?
+  category      Category          @relation(fields: [categoryId], references: [id])
+  categoryId    String
+  isRawMaterial Boolean           @default(false) // TRUE = Shippable everywhere, FALSE = Ready-made/Local only
+  inventory     BranchInventory[]
+  orderItems    OrderItem[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+}
+
+model Branch {
+  id             String            @id @default(uuid())
+  name           String
+  address        String
+  phone          String
+  city           String            @default("Bardoli")
+  whatsappNumber String?
+  isActive       Boolean           @default(true)
+  inventory      BranchInventory[]
+  orders         Order[]
+  managers       User[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model BranchInventory {
+  branch      Branch  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  branchId    String
+  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId   String
+  stockQty    Int     @default(0)
+  isInStock   Boolean @default(true)
+  branchPrice Float? // Optional override for branch-specific pricing
+
+  @@id([branchId, productId])
+}
+
+model InstagramPost {
+  id           String   @id @default(uuid())
+  postUrl      String
+  imagePreview String?
+  isVisible    Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model Inquiry {
+  id        String   @id @default(uuid())
+  type      String // 'franchise' or 'contact'
+  fullName  String
+  email     String?
+  phone     String
+  city      String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  branch          Branch      @relation(fields: [branchId], references: [id])
+  branchId        String
+  user            User?       @relation(fields: [userId], references: [id])
+  userId          String?
+  orderSource     String      @default("WEBSITE") // WEBSITE, ADMIN_PANEL (Direct Billing)
+  customerName    String?
+  customerPhone   String?
+  total           Float
+  taxAmount       Float       @default(0)
+  paymentStatus   String      @default("PENDING") // PENDING, PAID, FAILED
+  paymentMethod   String? // UPI, COD, CARD
+  razorpayOrderId String?
+  status          String      @default("RECEIVED") // RECEIVED, PREPARING, COMPLETED, SHIPPED
+  invoiceUrl      String?
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+  quantity  Int
+  price     Float
+}

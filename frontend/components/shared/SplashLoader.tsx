@@ -19,51 +19,64 @@ export function SplashLoader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{
-            y: "-100%",
-            transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] }
+            opacity: 0,
+            scale: 1.1,
+            filter: "blur(20px)",
+            transition: { duration: 0.8, ease: "circOut" }
           }}
-          className="fixed inset-0 z-[100] bg-brand-maroon flex items-center justify-center"
+          className="fixed inset-0 z-[100] bg-brand-bg flex items-center justify-center p-6"
         >
-          <div className="relative flex flex-col items-center gap-6">
+          <div className="relative flex flex-col items-center gap-12">
             <motion.div
-              initial={{ scale: 0.5, opacity: 0 }}
+              initial={{ scale: 0.5, opacity: 0, y: 40 }}
               animate={{
-                scale: [0.5, 1.2, 1],
-                opacity: 1
+                scale: 1,
+                opacity: 1,
+                y: 0
               }}
               transition={{
-                duration: 0.8,
-                times: [0, 0.7, 1],
-                ease: "easeOut"
+                duration: 1,
+                ease: [0.16, 1, 0.3, 1]
               }}
-              className="w-24 h-24 bg-brand-yellow rounded-full flex items-center justify-center font-heading font-bold text-brand-maroon text-4xl shadow-2xl"
+              className="relative w-56 h-56 md:w-72 md:h-72"
             >
-              DD
-            </motion.div>
+              <img
+                src="/logo_plane.png"
+                alt="Dilkhush Dabeli Logo"
+                className="w-full h-full object-contain filter drop-shadow-[0_0_60px_rgba(255,165,0,0.2)]"
+              />
 
-            <div className="overflow-hidden">
-              <motion.h1
-                initial={{ y: 100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2, ease: [0.33, 1, 0.68, 1] }}
-                className="text-white font-heading font-bold text-3xl tracking-tighter"
-              >
-                DILKHUSH <span className="text-brand-orange">DABELI</span>
-              </motion.h1>
-            </div>
-
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 1.5, ease: "easeInOut" }}
-              className="h-[2px] bg-brand-orange/30 absolute -bottom-4 w-full"
-            >
+              {/* Spinning Glow Effect */}
               <motion.div
-                animate={{ x: ["-100%", "100%"] }}
-                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                className="h-full bg-brand-yellow w-1/3"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-[-20%] border-2 border-dashed border-brand-orange/20 rounded-full"
               />
             </motion.div>
+
+            <div className="flex flex-col items-center gap-6">
+              <div className="relative w-48 h-1 bg-white/5 rounded-full overflow-hidden">
+                <motion.div
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "0%" }}
+                  transition={{ duration: 1.5, ease: "easeInOut" }}
+                  className="h-full bg-gradient-to-r from-transparent via-brand-orange to-transparent"
+                />
+              </div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="flex items-center gap-3"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
+                <p className="text-brand-yellow font-heading font-medium tracking-[0.5em] uppercase text-[10px]">
+                  Legacy Since 1990
+                </p>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse" />
+              </motion.div>
+            </div>
           </div>
         </motion.div>
       )}

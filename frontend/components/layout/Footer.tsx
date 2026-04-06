@@ -51,17 +51,21 @@ export function Footer() {
           <div>
             <h4 className="font-heading font-bold text-xl mb-6 text-brand-yellow">Our Branches</h4>
             <ul className="space-y-6 text-sm">
-              {isLoading ? (
-                <li className="flex gap-2 items-center text-brand-bg/40"><Loader2 className="w-4 h-4 animate-spin" /> Loading...</li>
-              ) : (
-                branches.map((branch: any) => (
-                  <li key={branch.id} className="space-y-1">
-                    <div className="font-bold text-brand-bg">{branch.name}</div>
-                    <div className="text-brand-bg/60">{branch.address}</div>
-                    <div className="text-brand-orange font-medium">{branch.whatsapp_number || branch.phone}</div>
-                  </li>
-                ))
-              )}
+              <li className="space-y-1 group">
+                <div className="font-bold text-brand-yellow group-hover:text-brand-orange transition-colors">Sai Vihar Branch</div>
+                <div className="text-brand-bg leading-relaxed">
+                  Shop No- 4, Sai Vihar Residency, Opp Jalaram Mandir BSNL Office Road, Sardar Patel Marg, Bardoli, Gujarat 394601
+                </div>
+                <div className="text-brand-orange font-bold text-sm">08141443880</div>
+              </li>
+
+              <li className="space-y-1 group border-t border-brand-bg/10 pt-4">
+                <div className="font-bold text-brand-yellow group-hover:text-brand-orange transition-colors">Seven Leaf Branch</div>
+                <div className="text-brand-bg leading-relaxed">
+                  Shop No B 21, Seven Leaf Arcade Dhamdod Road, Bardoli, Dhamdod Lumbha, Gujarat 394601
+                </div>
+                <div className="text-brand-orange font-bold text-sm">07016227626</div>
+              </li>
             </ul>
           </div>
 

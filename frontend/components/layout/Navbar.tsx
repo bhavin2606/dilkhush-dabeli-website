@@ -9,6 +9,7 @@ import { useLocation } from "@/lib/context/LocationContext";
 import { useCart } from "@/lib/context/CartContext";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 
 const NAV_LINKS = [
@@ -46,13 +47,20 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-10 h-10 bg-brand-yellow rounded-full flex items-center justify-center font-heading font-bold text-brand-maroon text-xl group-hover:rotate-12 transition-transform">
-            DD
-          </div>
-          <span className="font-heading font-bold text-2xl text-brand-maroon tracking-tight">
-            DILKHUSH <span className="text-brand-orange">DABELI</span>
-          </span>
+        <Link href="/" className="flex items-center group">
+          <motion.div
+            whileHover={{ scale: 1.05, rotate: 5 }}
+            whileTap={{ scale: 0.95 }}
+            className="relative w-24 h-24 md:w-32 md:h-32 -my-4"
+          >
+            <Image
+              src="/logo_plane.png"
+              alt="Dilkhush Dabeli"
+              fill
+              className="object-contain"
+              priority
+            />
+          </motion.div>
         </Link>
 
         {/* Desktop Links */}
@@ -73,64 +81,20 @@ export function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-4">
-          {selectedBranch ? (
-            <button
-              onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-2 text-sm font-bold text-brand-maroon bg-brand-yellow/20 px-4 py-2 rounded-full border border-brand-yellow/30 hover:bg-brand-yellow/30 transition-all cursor-pointer group shadow-sm"
-            >
-              <MapPin className="w-4 h-4 text-brand-orange group-hover:scale-110 transition-transform" />
-              <span>{selectedBranch.name}</span>
-              <span className="text-[10px] uppercase tracking-tighter opacity-40 group-hover:opacity-100 transition-opacity bg-brand-maroon/5 px-2 py-0.5 rounded-full ml-1">Change</span>
-            </button>
-          ) : (
-            <button
-              onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-2 text-sm font-bold text-brand-orange bg-brand-orange/10 px-4 py-2 rounded-full border border-brand-orange/20 hover:bg-brand-orange/20 transition-all cursor-pointer group shadow-sm"
-            >
-              <MapPin className="w-4 h-4 group-hover:animate-bounce" />
-              <span>Select Location</span>
-            </button>
-          )}
           <Link
-            href="/menu"
+            href="/contact"
             className={cn(
               buttonVariants({ variant: "default" }),
-              "bg-brand-maroon hover:bg-brand-orange text-white rounded-full px-6 font-bold transition-all hover:scale-105 active:scale-95 h-9"
+              "bg-brand-maroon hover:bg-brand-orange text-white rounded-full px-6 font-bold transition-all hover:scale-105 active:scale-95 h-10 uppercase tracking-widest text-xs"
             )}
           >
-            Order Now
+            Franchise
           </Link>
-          <CartDrawer />
         </div>
 
         {/* Mobile Toggle */}
         <div className="md:hidden flex items-center gap-4">
-          {selectedBranch ? (
-            <button
-              onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-1 text-[10px] font-bold text-brand-maroon bg-brand-yellow/20 px-2 py-1 rounded-full border border-brand-yellow/30"
-            >
-              <MapPin className="w-3 h-3" />
-              <span className="truncate max-w-[60px]">{selectedBranch.name}</span>
-            </button>
-          ) : (
-            <button
-              onClick={() => setIsLocationModalOpen(true)}
-              className="flex items-center gap-1 text-[10px] font-bold text-brand-orange bg-brand-orange/10 px-2 py-1 rounded-full border border-brand-orange/20"
-            >
-              <MapPin className="w-3 h-3" />
-              <span>Location</span>
-            </button>
-          )}
-          <div className="relative">
-            <ShoppingCart className="w-6 h-6 text-brand-maroon" />
-            {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-brand-orange text-white text-[8px] font-bold rounded-full flex items-center justify-center">
-                {totalItems}
-              </span>
-            )}
-          </div>
-          <button onClick={() => setIsOpen(!isOpen)} className="text-brand-maroon">
+          <button onClick={() => setIsOpen(!isOpen)} className="text-brand-maroon p-2">
             {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
           </button>
         </div>
@@ -159,16 +123,6 @@ export function Navbar() {
                   {link.name}
                 </Link>
               ))}
-              <Link
-                href="/menu"
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  buttonVariants({ variant: "default" }),
-                  "bg-brand-maroon hover:bg-brand-orange text-white rounded-full py-6 font-bold w-full mt-2 h-auto"
-                )}
-              >
-                Order Now
-              </Link>
             </div>
           </motion.div>
         )}

@@ -26,13 +26,22 @@ const InstagramIcon = ({ className }: { className?: string }) => (
 
 const IG_LINK = "https://www.instagram.com/dilkhush.dabeli/";
 
+const DUMMY_POSTS = [
+  { id: "d1", postUrl: "https://www.instagram.com/p/DWQ_wTJD5vl/?igsh=MWZ5ZTNvdWZ4eXN5YQ==", imagePreview: "/01.jpg" },
+  { id: "d2", postUrl: "https://www.instagram.com/p/DWJRWrsj_ig/?igsh=MWRydnh4amtrOXUxYg==", imagePreview: "/02.jpg" },
+  { id: "d3", postUrl: "https://www.instagram.com/p/DV8ZXyWAO9n/?igsh=MTk1NjN0OGNhN3Joag==", imagePreview: "/03.jpg" },
+  { id: "d4", postUrl: "https://www.instagram.com/p/DUiWUqfgnvg/?igsh=YmFjOXE1ZDdkam9i", imagePreview: "/04.jpg" },
+  { id: "d5", postUrl: "https://www.instagram.com/p/DS2JbzfgQfc/?igsh=ODFjMDQ5eHpyb3B5", imagePreview: "/05.jpg" },
+  { id: "d6", postUrl: "https://www.instagram.com/p/DR4VFL0jCs4/?igsh=a2RuZzFvZjczbDlx", imagePreview: "/06.jpg" },
+];
+
 export function InstagramSection() {
   const { data: instagramPosts = [], isLoading } = useGetInstagramPostsQuery();
   
-  const posts = React.useMemo(() => 
-    instagramPosts.filter((p: any) => p.isVisible).slice(0, 6),
-    [instagramPosts]
-  );
+  const posts = React.useMemo(() => {
+    const fetchedPosts = instagramPosts.filter((p: any) => p.isVisible);
+    return fetchedPosts.length > 0 ? fetchedPosts.slice(0, 6) : DUMMY_POSTS;
+  }, [instagramPosts]);
 
   return (
     <section className="py-24 bg-brand-bg relative overflow-hidden">
@@ -77,36 +86,29 @@ export function InstagramSection() {
           <div className="h-64 flex items-center justify-center font-black text-brand-maroon/10 uppercase tracking-widest">Loading Feed...</div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
-            {posts.map((post, i) => (
-              <motion.div
-                key={post.id}
-                initial={{ opacity: 0, scale: 0.9, rotate: (i % 2 === 0 ? -1 : 1) * 2 }}
-                whileInView={{ opacity: 1, scale: 1, rotate: (i % 2 === 0 ? -1 : 1) * 1 }}
-                whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
-                className="relative group bg-white p-2 rounded-2xl shadow-xl shadow-brand-maroon/5 transition-all duration-500 aspect-square"
-              >
-                <Link
-                  href={post.postUrl}
-                  target="_blank"
-                  className="block relative w-full h-full rounded-xl overflow-hidden cursor-pointer"
-                >
-                  <Image
-                    src={post.imagePreview || "https://images.unsplash.com/photo-1611262588024-d12430b98920?q=80&w=400&auto=format&fit=crop"}
-                    alt="Instagram Post"
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
+            {posts.map((post, i) => {
+              // Ensure URL is correctly formatted for embed
+              const embedUrl = post.postUrl.split("?")[0].replace(/\/$/, "") + "/embed";
 
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-brand-maroon/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 text-white">
-                    <div className="flex flex-col items-center gap-1 font-black">
-                      <Heart className="w-5 h-5 fill-white" />
-                      <span className="text-[10px] uppercase">Like</span>
-                    </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+              return (
+                <motion.div
+                  key={post.id}
+                  initial={{ opacity: 0, scale: 0.9, rotate: (i % 2 === 0 ? -1 : 1) * 2 }}
+                  whileInView={{ opacity: 1, scale: 1, rotate: (i % 2 === 0 ? -1 : 1) * 1 }}
+                  whileHover={{ scale: 1.02, rotate: 0, zIndex: 10 }}
+                  className="relative group bg-white shadow-xl shadow-brand-maroon/5 transition-all duration-500 overflow-hidden rounded-xl"
+                >
+                  <iframe
+                    src={embedUrl}
+                    className="w-full aspect-[4/5] md:aspect-square pointer-events-auto"
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency={true}
+                    allow="encrypted-media"
+                  />
+                </motion.div>
+              );
+            })}
           </div>
         )}
 

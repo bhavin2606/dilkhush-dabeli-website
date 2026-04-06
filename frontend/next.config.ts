@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "images.instagram.com",
+      },
+      {
+        protocol: "https",
         hostname: "www.instagram.com",
       },
     ],
